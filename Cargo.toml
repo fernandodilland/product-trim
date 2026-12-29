@@ -1,0 +1,48 @@
+[package]
+name = "product-trim"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Trim the plain background around a product photo and re-frame it, centred, on a square or any other canvas"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/product-trim"
+documentation = "https://docs.rs/product-trim"
+readme = "README.md"
+keywords = ["image", "trim", "crop", "product", "ecommerce"]
+categories = ["multimedia::images"]
+exclude = [".github/", "docs/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["image-025"]
+## Work directly with images from the `image` crate, version 0.25.
+image-025 = ["dep:image"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, optional = true }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+proptest = "1"
+
+[[example]]
+name = "square"
+required-features = ["image-025"]
+
+[[test]]
+name = "image"
+required-features = ["image-025"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
